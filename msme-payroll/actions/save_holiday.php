@@ -1,0 +1,1 @@
+<?php require_once __DIR__ . '/../includes/helpers.php'; require_role(['admin','hr']); $stmt=$pdo->prepare('INSERT INTO holidays (holiday_name,holiday_date,holiday_type) VALUES (?,?,?)'); $stmt->execute([$_POST['holiday_name'],$_POST['holiday_date'],$_POST['holiday_type']]); flash('success','Holiday added.'); header('Location: ../admin/holidays.php'); ?>

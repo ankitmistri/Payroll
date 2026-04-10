@@ -1,0 +1,1 @@
+<?php require_once __DIR__ . '/../includes/helpers.php'; require_role(['admin','hr']); $stmt=$pdo->prepare('INSERT INTO shifts (shift_name,start_time,end_time,hours_per_day) VALUES (?,?,?,?)'); $stmt->execute([$_POST['shift_name'],$_POST['start_time'],$_POST['end_time'],$_POST['hours_per_day']]); flash('success','Shift saved.'); header('Location: ../admin/shifts.php'); ?>
